@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Universal AI Message Sender</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div><span class="eyebrow">Automation workspace</span><h1>Universal AI Message Sender</h1></div>
+      <button id="themeToggle" class="icon-button" title="Toggle theme">◐</button>
+    </header>
+
+    <main class="layout">
+      <section class="primary-column">
+        <section class="panel message-panel">
+          <div class="panel-heading"><div><span class="step">01</span><h2>Message</h2></div><span id="charCount" class="counter">0 characters</span></div>
+          <textarea id="message" maxlength="10000" placeholder="Enter the one message to send..."></textarea>
+          <div class="row-actions">
+            <button id="clearMessage" class="secondary">Clear</button>
+            <div class="preset-row"><input id="presetName" aria-label="Preset name" placeholder="Preset name"><button id="savePreset" class="secondary">Save preset</button><select id="presetSelect" aria-label="Saved presets"><option value="">Load preset...</option></select></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><span class="step">02</span><h2>Repetitions</h2></div><strong id="targetLabel">10 per platform</strong></div>
+          <div id="countButtons" class="count-buttons">
+            <button data-count="10" class="active">10</button><button data-count="50">50</button><button data-count="100">100</button><button data-count="200">200</button><button data-count="500">500</button><button id="customCountButton">Custom</button>
+          </div>
+          <div id="customCountWrap" class="custom-count hidden"><label for="customCount">Custom repetitions</label><input id="customCount" type="number" min="1" max="10000" value="10"></div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><span class="step">03</span><h2>Platforms</h2></div><div class="inline-actions"><button id="selectAll" class="text-button">Select all</button><button id="deselectAll" class="text-button">Deselect all</button></div></div>
+          <div class="platform-grid">
+            <article class="platform-card" data-platform="chatgpt"><label><input type="checkbox" class="platform-select" value="chatgpt"><span class="platform-logo chatgpt">C</span><span><b>ChatGPT</b><small class="tab-status">Tab detection pending</small></span></label><div class="platform-progress"><span></span></div><div class="platform-stats"><span>0 / 10</span><span class="status">Idle</span></div><div class="platform-controls"><button data-action="pause">Pause</button><button data-action="resume">Resume</button><button data-action="stop">Stop</button></div></article>
+            <article class="platform-card" data-platform="gemini"><label><input type="checkbox" class="platform-select" value="gemini"><span class="platform-logo gemini">G</span><span><b>Gemini</b><small class="tab-status">Tab detection pending</small></span></label><div class="platform-progress"><span></span></div><div class="platform-stats"><span>0 / 10</span><span class="status">Idle</span></div><div class="platform-controls"><button data-action="pause">Pause</button><button data-action="resume">Resume</button><button data-action="stop">Stop</button></div></article>
+            <article class="platform-card" data-platform="claude"><label><input type="checkbox" class="platform-select" value="claude"><span class="platform-logo claude">A</span><span><b>Claude</b><small class="tab-status">Tab detection pending</small></span></label><div class="platform-progress"><span></span></div><div class="platform-stats"><span>0 / 10</span><span class="status">Idle</span></div><div class="platform-controls"><button data-action="pause">Pause</button><button data-action="resume">Resume</button><button data-action="stop">Stop</button></div></article>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-heading"><div><span class="step">04</span><h2>Execution</h2></div></div>
+          <div class="settings-grid">
+            <fieldset><legend>Conversation mode</legend><label><input type="radio" name="mode" value="single" checked> Single conversation</label><label><input type="radio" name="mode" value="separate"> Separate conversations</label></fieldset>
+            <fieldset><legend>Delay</legend><select id="delay"><option value="5">5 seconds</option><option value="10" selected>10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option><option value="custom">Custom</option></select><input id="customDelay" class="hidden" type="number" min="0" max="3600" value="10" aria-label="Custom delay seconds"></fieldset>
+            <fieldset><legend>Response</legend><label><input id="waitResponse" type="checkbox" checked> Wait for completion</label><label class="timeout-label">Timeout <input id="timeout" type="number" min="10" max="3600" value="180"> seconds</label></fieldset>
+          </div>
+          <label class="confirm-option"><input id="confirmStart" type="checkbox" checked> Ask for confirmation before starting</label>
+        </section>
+
+        <div class="main-actions"><button id="startSelected" class="primary">Start selected</button><button id="pauseAll" class="secondary">Pause all</button><button id="resumeAll" class="secondary">Resume all</button><button id="stopAll" class="danger">Stop all</button></div>
+      </section>
+
+      <aside class="sidebar">
+        <section class="stats-panel"><h2>Live statistics</h2><div class="aggregate-grid"><div><span id="totalTarget">0</span><small>Total target</small></div><div><span id="totalCompleted">0</span><small>Completed</small></div><div><span id="totalFailed">0</span><small>Failed</small></div><div><span id="totalRemaining">0</span><small>Remaining</small></div></div></section>
+        <section class="log-panel"><div class="log-heading"><h2>Activity log</h2><div><select id="logFilter"><option value="all">All platforms</option><option value="chatgpt">ChatGPT</option><option value="gemini">Gemini</option><option value="claude">Claude</option><option value="error">Errors</option></select><button id="clearLogs" class="text-button">Clear</button></div></div><div id="activityLog" class="activity-log"></div><div class="log-actions"><button id="exportTxt">Export TXT</button><button id="exportCsv">Export CSV</button></div></section>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>
