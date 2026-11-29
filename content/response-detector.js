@@ -1,0 +1,1 @@
+export function getResponseBusyStatus(doc=document){const stop=[...doc.querySelectorAll('button')].find(b=>/stop|cancel/i.test((b.getAttribute('aria-label')||b.textContent||'').trim()));return{busy:Boolean(stop)}}
